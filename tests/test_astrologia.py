@@ -6,7 +6,6 @@ from autoconhecimento_fde.astrologia import (
 )
 from autoconhecimento_fde.efemeride import casas_placidus
 from autoconhecimento_fde.modelos import Entrada
-from autoconhecimento_fde.util import signo_de
 
 
 def _entrada():

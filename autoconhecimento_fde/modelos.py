@@ -9,6 +9,21 @@ from dataclasses import dataclass, field
 from datetime import date, time
 
 
+def normalizar_sexo(sexo: str | None) -> str:
+    """Normaliza as variantes de sexo usadas pelo número Kua.
+
+    "mulher"/"female"/"f" -> "feminino"; "homem"/"male"/"m" -> "masculino".
+    Qualquer outro valor é devolvido como está (o Kua trata tudo o que
+    não começa por "f" como masculino, como antes).
+    """
+    s = (sexo or "masculino").strip().lower()
+    if s in ("f", "feminino", "mulher", "female", "woman"):
+        return "feminino"
+    if s in ("m", "masculino", "homem", "male", "man"):
+        return "masculino"
+    return s
+
+
 @dataclass
 class Entrada:
     """Dados de nascimento usados por todos os sistemas."""
@@ -26,7 +41,7 @@ class Entrada:
         self.nome = self.nome.strip()
         if not self.nome:
             raise ValueError("nome não pode ser vazio")
-        self.sexo = self.sexo.strip().lower() or "masculino"
+        self.sexo = normalizar_sexo(self.sexo)
 
 
 @dataclass

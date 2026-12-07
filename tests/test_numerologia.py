@@ -1,8 +1,6 @@
 """Testes de numerologia — valores verificados à mão / no mapa do Sérgio."""
 from datetime import date, time
 
-import pytest
-
 from autoconhecimento_fde.modelos import Entrada
 from autoconhecimento_fde.numerologia import (
     cabalistica, gematria, piramide_vida, pitagorica, tantrica,

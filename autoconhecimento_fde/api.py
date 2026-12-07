@@ -32,13 +32,27 @@ class _Handler(BaseHTTPRequestHandler):
         else:
             self._json({"erro": "rota desconhecida"}, 404)
 
+    # Limite do corpo do POST: sem ele, um Content-Length gigante ou
+    # malformado deixava o servidor sem resposta (a thread caía).
+    LIMITE_CORPO = 1_000_000  # 1 MB — o cálculo só precisa de alguns campos
+
     def do_POST(self):  # noqa: N802
         if self.path != "/calcular":
             self._json({"erro": "rota desconhecida"}, 404)
             return
-        tamanho = int(self.headers.get("Content-Length") or 0)
+        try:
+            tamanho = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            self._json({"erro": "Content-Length inválido"}, 400)
+            return
+        if tamanho < 0 or tamanho > self.LIMITE_CORPO:
+            self._json({"erro": "Content-Length inválido ou corpo demasiado grande (máx. 1 MB)"},
+                       413 if tamanho > self.LIMITE_CORPO else 400)
+            return
         try:
             dados = json.loads(self.rfile.read(tamanho) or b"{}")
+            if not isinstance(dados, dict):
+                raise ValueError("o corpo tem de ser um objeto JSON")
             y, m, d = (int(x) for x in dados["nascimento"].split("-"))
             hora = None
             if dados.get("hora"):

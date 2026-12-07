@@ -222,6 +222,8 @@ class ProvedorEfemeride(ABC):
 class ProvedorAproximado(ProvedorEfemeride):
     """Implementação em stdlib, com cache. Nunca usa rede."""
 
+    nome = "aproximado"
+
     @lru_cache(maxsize=512)
     def _posicoes_cache(self, dt_iso: str) -> tuple:
         dt = datetime.fromisoformat(dt_iso)
@@ -233,12 +235,27 @@ class ProvedorAproximado(ProvedorEfemeride):
 
 
 class ProvedorSwissEphemeris(ProvedorEfemeride):
-    """Adaptador opcional para a biblioteca livre pyswisseph (Swiss Ephemeris).
+    """Adaptador para a biblioteca livre pyswisseph (Swiss Ephemeris).
 
     Só é usado se a biblioteca estiver instalada; caso contrário,
     levanta ImportError com mensagem clara e o chamador deve usar
     o ProvedorAproximado. Nunca instala nada nem usa rede.
+
+    As longitudes vêm mesmo de ``swisseph.calc_ut`` (Sol, Lua,
+    Mercúrio–Plutão e Nodo Norte médio; o Nodo Sul é +180°).
+    Sem ficheiros de efeméride instalados, a própria biblioteca usa
+    a sua teoria analítica interna (Moshier) — ainda assim mais
+    precisa que a aproximação stdlib deste projeto.
     """
+
+    nome = "swiss"
+
+    # Ordem dos planetas da Swiss Ephemeris (constantes swe.SUN..swe.PLUTO).
+    _PLANETAS_SWE = (
+        ("Sol", 0), ("Lua", 1), ("Mercúrio", 2), ("Vênus", 3),
+        ("Marte", 4), ("Júpiter", 5), ("Saturno", 6), ("Urano", 7),
+        ("Netuno", 8), ("Plutão", 9),
+    )
 
     def __init__(self) -> None:
         try:
@@ -251,10 +268,21 @@ class ProvedorSwissEphemeris(ProvedorEfemeride):
         self._swe = _swe
 
     def posicoes(self, dt_utc: datetime) -> dict[str, float]:
-        # Implementação mínima: usa a efeméride aproximada como fallback
-        # para os nodos e delega os planetas ao Swiss quando disponível.
-        # Mantida simples de propósito: o projeto não depende dela.
-        return ProvedorAproximado().posicoes(dt_utc)
+        swe = self._swe
+        hora = dt_utc.hour + dt_utc.minute / 60.0 + dt_utc.second / 3600.0
+        jd = swe.julday(dt_utc.year, dt_utc.month, dt_utc.day, hora)
+        resultado: dict[str, float] = {}
+        try:
+            for nome, pid in self._PLANETAS_SWE:
+                valores, _flag = swe.calc_ut(jd, pid, swe.FLG_SWIEPH)
+                resultado[nome] = norm360(valores[0])
+            valores, _flag = swe.calc_ut(jd, swe.MEAN_NODE, swe.FLG_SWIEPH)
+            nodo = norm360(valores[0])
+        except Exception as exc:
+            raise RuntimeError(f"Swiss Ephemeris falhou para {dt_utc.isoformat()}: {exc}") from exc
+        resultado["Nodo Norte"] = nodo
+        resultado["Nodo Sul"] = norm360(nodo + 180.0)
+        return resultado
 
 
 def obter_provedor(nome: str = "aproximado") -> ProvedorEfemeride:

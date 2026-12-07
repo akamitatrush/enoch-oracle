@@ -25,6 +25,24 @@ def exemplo() -> Pessoa:
                   cidade="São Paulo", pais="Brasil", sexo="masculino")
 
 
+def _parse_data(parser: argparse.ArgumentParser, texto: str) -> date:
+    """AAAA-MM-DD estrito; erro legível em vez de traceback."""
+    try:
+        y, m, d = (int(x) for x in texto.split("-"))
+        return date(y, m, d)
+    except (ValueError, TypeError):
+        parser.error(f"--nascimento inválido: {texto!r} (use AAAA-MM-DD, ex.: 1994-06-25)")
+
+
+def _parse_hora(parser: argparse.ArgumentParser, texto: str) -> time:
+    """HH:MM estrito; erro legível em vez de traceback."""
+    try:
+        hh, mm = (int(x) for x in texto.split(":"))
+        return time(hh, mm)
+    except (ValueError, TypeError):
+        parser.error(f"--hora inválida: {texto!r} (use HH:MM, ex.: 03:10)")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Motor de autoconhecimento (gratuito, determinístico)")
     parser.add_argument("--nome", default=None)
@@ -44,23 +62,31 @@ def main(argv=None) -> int:
     if args.listar_sistemas:
         print(json.dumps(listar_sistemas(), ensure_ascii=False, indent=2))
         return 0
+    if args.sistema:
+        validos = {s["chave"] for s in listar_sistemas()}
+        desconhecidos = [s for s in args.sistema if s not in validos]
+        if desconhecidos:
+            parser.error(
+                "--sistema desconhecido: " + ", ".join(desconhecidos) +
+                ". Use --listar-sistemas para ver as chaves válidas."
+            )
     if args.exemplo:
         pessoa = exemplo()
     else:
         if not args.nome or not args.nascimento:
             parser.error("--nome e --nascimento são obrigatórios (ou use --exemplo)")
-        y, m, d = (int(x) for x in args.nascimento.split("-"))
-        hora = None
-        if args.hora:
-            hh, mm = (int(x) for x in args.hora.split(":"))
-            hora = time(hh, mm)
+        nascimento = _parse_data(parser, args.nascimento)
+        hora = _parse_hora(parser, args.hora) if args.hora else None
         try:
             tz: str | float = float(args.tz)
         except ValueError:
             tz = args.tz
-        pessoa = Pessoa(nome=args.nome, nascimento=date(y, m, d), hora=hora,
-                        timezone=tz, latitude=args.lat, longitude=args.lon,
-                        cidade=args.cidade, pais=args.pais, sexo=args.sexo)
+        try:
+            pessoa = Pessoa(nome=args.nome, nascimento=nascimento, hora=hora,
+                            timezone=tz, latitude=args.lat, longitude=args.lon,
+                            cidade=args.cidade, pais=args.pais, sexo=args.sexo)
+        except ValueError as exc:
+            parser.error(str(exc))
     resultado = calcular_tudo(pessoa, apenas=args.sistema)
     if args.json:
         print(json.dumps(resultado, ensure_ascii=False, indent=2, default=str))
@@ -78,7 +104,12 @@ def _imprimir(resultado: dict) -> None:
         if "erro" in sis:
             print(f"   ERRO: {sis['erro']}")
         else:
-            print(json.dumps(sis["dados"], ensure_ascii=False, indent=2, default=str)[:2000])
+            texto = json.dumps(sis["dados"], ensure_ascii=False, indent=2, default=str)
+            if len(texto) > 2000:
+                print(texto[:2000])
+                print("   ... (truncado — use --json para o resultado completo)")
+            else:
+                print(texto)
         print()
     print(resultado["nota"])
 

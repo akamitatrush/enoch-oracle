@@ -65,7 +65,11 @@ def pontuar_mbti(respostas: list[int]) -> dict:
         raise ValueError("MBTI: são necessárias 20 respostas de 1 a 5")
     letras = ""
     for d in range(4):
-        bloco = respostas[d * 5:(d + 1) * 5]
+        # Os itens são intercalados por dimensão (um item de cada dimensão
+        # por ronda, 5 rondas): a dimensão d usa os itens d, d+4, d+8,
+        # d+12 e d+16. Antes, blocos de 5 consecutivos misturavam as
+        # dimensões e o tipo saía errado (ex.: S/N alto dava ESTJ).
+        bloco = [respostas[i] for i in range(d, 20, 4)]
         media = sum(bloco) / 5
         polos = [("E", "I"), ("S", "N"), ("T", "F"), ("J", "P")][d]
         letras += polos[0] if media <= 3 else polos[1]

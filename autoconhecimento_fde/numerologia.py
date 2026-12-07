@@ -78,20 +78,28 @@ def cabalistica(entrada: Entrada) -> dict:
     missao = reduzir(expressao + destino)
     primeira_linha = [NCT[c] for c in remover_acentos(nome) if c in NCT]
     piramide, triplas = piramide_vida(primeira_linha)
+    # Nomes sem nenhuma letra da tabela NCT (ex.: só "X", que é excluído):
+    # não há pirâmide a calcular — devolve-se o estado explícito em vez
+    # de quebrar com IndexError em piramide[-1][0].
+    apice = piramide[-1][0] if piramide and piramide[-1] else None
     return {
         "sistema": "Numerologia Cabalística (tabela NCT brasileira)",
         "expressao": expressao, "motivacao": motivacao, "impressao": impressao,
         "destino": destino, "missao": missao,
         "primeira_linha": primeira_linha,
-        "piramide": piramide, "apice": piramide[-1][0] if piramide else None,
+        "piramide": piramide, "apice": apice,
         "sequencias_triplas": triplas,
-        "arcano_regente": piramide[-1][0] if piramide else None,
+        "arcano_regente": apice,
+        **({"nota": "Nome sem letras da tabela NCT: sem Triângulo da Vida."}
+           if not primeira_linha else {}),
     }
 
 
 def piramide_vida(primeira_linha: list[int]) -> tuple[list[list[int]], list[str]]:
     """Triângulo da Vida: soma pares vizinhos, reduzindo cada soma a 1 dígito,
     até restar um número (ápice). Regista triplas (mesmo número 3x seguidas)."""
+    if not primeira_linha:
+        return [], []
     linhas = [list(primeira_linha)]
     triplas: list[str] = []
     while len(linhas[-1]) > 1:

@@ -5,8 +5,6 @@ Interpretações são simbólicas.
 """
 from __future__ import annotations
 
-import math
-
 from .efemeride import ascendente_meio_ceu, casas_placidus, posicoes_planetas
 from .modelos import Entrada
 from .util import data_hora_utc, norm360, signo_de

@@ -17,11 +17,12 @@ Regras do core:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import date, time
 from typing import Callable
 
-from .modelos import Entrada
+from .modelos import Entrada, normalizar_sexo
+from .util import remover_acentos
 
 
 @dataclass
@@ -48,11 +49,26 @@ class Pessoa:
         self.nome = self.nome.strip()
         if not self.nome:
             raise ValueError("nome não pode ser vazio")
+        if not any("A" <= c <= "Z" for c in remover_acentos(self.nome)):
+            # Sem letras, as numerologias devolviam 0 (fora da escala 1–9)
+            # e a cabalística quebrava no Triângulo da Vida.
+            raise ValueError("nome precisa conter ao menos uma letra")
         if not -90.0 <= self.latitude <= 90.0:
             raise ValueError("latitude deve estar entre -90 e 90")
         if not -180.0 <= self.longitude <= 180.0:
             raise ValueError("longitude deve estar entre -180 e 180")
-        self.sexo = (self.sexo or "masculino").strip().lower()
+        self.sexo = normalizar_sexo(self.sexo)
+        if isinstance(self.timezone, str):
+            # Falhar já aqui, com mensagem clara, em vez de um
+            # ZoneInfoNotFoundError lá dentro do cálculo.
+            from zoneinfo import ZoneInfo
+            try:
+                ZoneInfo(self.timezone)
+            except Exception as exc:
+                raise ValueError(
+                    f"fuso horário inválido: {self.timezone!r} "
+                    "(use um nome IANA, ex.: America/Sao_Paulo, ou um desvio em horas, ex.: -3)"
+                ) from exc
 
     @property
     def fuso_horario(self) -> float:

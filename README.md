@@ -4,7 +4,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-blue?style=flat-square&logo=python)
 ![Dependências](https://img.shields.io/badge/depend%C3%AAncias-s%C3%B3%20stdlib-blueviolet?style=flat-square)
-![Testes](https://img.shields.io/badge/testes-47%20passing-brightgreen?style=flat-square)
+![Testes](https://img.shields.io/badge/testes-71%20passing-brightgreen?style=flat-square)
 ![Sistemas](https://img.shields.io/badge/sistemas-25%20plugins%20%2B%203%20question%C3%A1rios-gold?style=flat-square)
 ![Custo](https://img.shields.io/badge/custo-gratuito-brightgreen?style=flat-square)
 
@@ -12,7 +12,7 @@
 >
 > O mapa numerológico em PDF do Sérgio usa a data **25/05/1994**, mas ele informou o nascimento em **25/06/1994 03:10, São Paulo**. Este projeto usa **25/06/1994** como exemplo e **não** assume que a data do PDF está certa — se a data do PDF estiver errada, os números dele mudam.
 
-> **English summary:** Free, deterministic, dependency-free Python engine that computes self-knowledge results (Western/Vedic/Egyptian/Hellenistic/Arabic astrology, Pythagorean/Kabbalistic/Gematria/Tantric numerology, Human Design, Gene Keys, BaZi, Nine Star Ki, I Ching, Tarot, Runes, Mayan Tzolkin, Celtic/Druid, Tree of Life, Chakras, Tibetan astrology, palmistry as not-calculable, plus Enneagram/MBTI/Big Five as self-report questionnaires) from name + birth date/time/place. No paid APIs, no LLM calls in the core. Interpretations are symbolic reflection, not scientific fact. **Tests:** 47 passing.
+> **English summary:** Free, deterministic, dependency-free Python engine that computes self-knowledge results (Western/Vedic/Egyptian/Hellenistic/Arabic astrology, Pythagorean/Kabbalistic/Gematria/Tantric numerology, Human Design, Gene Keys, BaZi, Nine Star Ki, I Ching, Tarot, Runes, Mayan Tzolkin, Celtic/Druid, Tree of Life, Chakras, Tibetan astrology, palmistry as not-calculable, plus Enneagram/MBTI/Big Five as self-report questionnaires) from name + birth date/time/place. No paid APIs, no LLM calls in the core. Interpretations are symbolic reflection, not scientific fact. **Tests:** 71 passing.
 
 ---
 
@@ -29,6 +29,7 @@
 - [O que é exato e o que é aproximado](#-o-que-é-exato-e-o-que-é-aproximado)
 - [Adicionar um novo sistema em 5 passos](#-adicionar-um-novo-sistema-em-5-passos)
 - [Limitações conhecidas](#-limitações-conhecidas)
+- [v0.3.0 — o que mudou](#-v030--o-que-mudou)
 - [Próximos passos](#-próximos-passos)
 
 ---
@@ -167,7 +168,7 @@ source .venv/bin/activate   # no Windows: .venv\Scripts\activate
 pip install -r requirements.txt   # só pytest
 
 # 4. Confirmar que está tudo a funcionar
-python -m pytest   # 47 passed
+python -m pytest   # 71 passed
 ```
 
 ## 🚀 Como usar
@@ -247,7 +248,7 @@ python -m pytest
 ```
 
 ```text
-47 passed in 0.17s
+71 passed
 ```
 
 Os testes cobrem cada sistema e incluem um *golden file* (`exemplos/golden_sergio.json`): se algum cálculo mudar sem querer, o teste falha. Para regenerar o golden file depois de uma mudança intencional, ver `scripts/gerar_golden.py`.
@@ -275,7 +276,7 @@ enoch-oracle/
 │   ├── cli.py / __main__.py # CLI
 │   ├── api.py               # API HTTP mínima
 │   └── dados/interpretacoes.json
-├── tests/                   # testes por sistema + golden file (47 testes)
+├── tests/                   # testes por sistema + golden file (71 testes)
 ├── exemplos/golden_sergio.json
 ├── scripts/gerar_golden.py
 ├── requirements.txt         # só pytest
@@ -289,7 +290,7 @@ enoch-oracle/
 - **Não calculável por data:** Quirologia (precisa da mão).
 - **Autorrelato, não cálculo:** Eneagrama, MBTI e Big Five.
 
-Para precisão profissional de astrologia, troque o provedor por `ProvedorSwissEphemeris` (biblioteca livre `pyswisseph`, opcional) — ver `efemeride.py`. O cálculo nunca depende de rede.
+Para precisão profissional de astrologia, troque o provedor por `ProvedorSwissEphemeris` (biblioteca livre `pyswisseph`, opcional) — ver `efemeride.py`. Desde a v0.3.0 o provedor usa mesmo a biblioteca (`swisseph.calc_ut`); antes, devolvia silenciosamente a aproximação. O cálculo nunca depende de rede.
 
 ## ➕ Adicionar um novo sistema em 5 passos
 
@@ -307,10 +308,25 @@ Para precisão profissional de astrologia, troque o provedor por `ProvedorSwissE
 - O MBTI/Eneagrama/Big Five aqui são versões curtas de autorrelato, não os instrumentos oficiais.
 - As interpretações são simbólicas e servem para reflexão — não substituem aconselhamento profissional de saúde, carreira ou finanças.
 
+## 🆕 v0.3.0 — o que mudou
+
+Revisão completa do código (2026-12-07). **Bugs corrigidos — todos confirmados antes da correção:**
+
+- **MBTI:** a pontuação usava blocos de 5 respostas consecutivas, mas os itens são intercalados por dimensão (uma ronda de 4 itens). Resultado: S/N alto devolvia ESTJ em vez de ENTJ. Agora usa o passo certo por dimensão (`questionarios.py`, testes em `tests/test_v030.py`).
+- **Kua:** homens nascidos em anos cuja soma dos dígitos é 1 (1900, 2008, 2017…) quebravam com `KeyError: 10` — 11 − 1 = 10 não é um número Kua. Agora reduz-se a 1. E `sexo="mulher"` caía no ramo masculino (o código só testava se começava por "f"); agora "mulher"/"female"/"f" normalizam para "feminino".
+- **Desenho Humano:** a lista de canais tinha só 34 únicos em vez dos 36 clássicos — faltavam (10, 57) e (20, 34). Sem o 20–34, um Manifesting Generator cujo Sacral só se ligava à Garganta por esse canal saía classificado errado. Também havia o mesmo canal duas vezes ((35, 36) e (64, 47)/(47, 64)).
+- **Cabalística / Runas:** nome só com "X" (letra excluída da tabela NCT) quebrava o Triângulo da Vida com `IndexError`; nome só com dígitos devolvia Expressão 0 (fora da escala 1–9). Agora o nome precisa de ao menos uma letra (erro claro na `Pessoa`) e a cabalística devolve estado explícito quando não há pirâmide.
+- **Provedor Swiss Ephemeris:** `ProvedorSwissEphemeris.posicoes()` fingia delegar à biblioteca mas devolvia a aproximação stdlib. Agora calcula mesmo com `swisseph.calc_ut` (Sol 93,47° vs 93,55° da aproximação, no exemplo — diferença < 0,1°).
+- **CLI:** data/hora inválidas davam traceback; `--sistema` desconhecido devolvia um resultado vazio em silêncio. Agora ambos dão erro legível (código 2) e a saída truncada avisa para usar `--json`.
+- **API:** `Content-Length` inválido derrubava a ligação sem resposta. Agora devolve 400 (ou 413 acima de 1 MB).
+- **Outros:** `Pessoa` rejeita fuso horário IANA inválido com mensagem clara (antes era `ZoneInfoNotFoundError` no meio do cálculo); limpeza de imports e variáveis mortas.
+
+**Sem mudanças que quebram nada:** a API pública, a CLI e o formato do JSON mantêm-se; o *golden file* do exemplo não mudou (os valores do Sérgio são os mesmos).
+
 ## 🔮 Próximos passos (ideias)
 
 - **Novos sistemas calculáveis:** Zi Wei Dou Shu (Estrela Púrpura), Geomancia, astrologia coreana (Saju), numerologia caldeia, Ogham, Lenormand e calendário asteca/mexica (Tonalpohualli).
 - **Questionários:** DISC e CliftonStrengths como módulos de autorrelato, no mesmo formato de `questionarios.py`.
-- **Precisão:** efeméride com `pyswisseph` como provedor padrão quando instalada, mantendo o aproximado como fallback sem rede.
+- **Precisão:** `pyswisseph` como provedor padrão quando instalada, mantendo o aproximado como fallback sem rede (o adaptador já funciona desde a v0.3.0).
 - **Interface web:** uma página simples por cima da API, com o resultado de todos os sistemas num só ecrã.
 - **Exportar:** gerar um relatório em Markdown/PDF com o mapa completo de uma pessoa.

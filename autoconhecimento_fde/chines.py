@@ -59,7 +59,7 @@ def bazi(entrada: Entrada) -> dict:
             idx_mes_ramo = i
     # TERMOS está ordenado Fev..Jan; se a data for antes de 4 Fev, é o mês Chou do ano anterior.
     if idx_mes_ramo is None:
-        ramo_mes, tronco_mes_idx = "Chou", None
+        ramo_mes = "Chou"
         # Tronco do mês Chou: ano anterior, regra dos 5 Tigres.
         tronco_ano_ant = TRONCOS[(idx_ano - 1) % 10]
     else:
@@ -125,6 +125,10 @@ def kua(entrada: Entrada) -> dict:
             num = 8
     else:
         num = 11 - soma
+        if num == 10:
+            # Anos cuja soma dos dígitos é 1 (ex.: 1900, 2008, 2017):
+            # 11 − 1 = 10 não é um número Kua válido; reduz-se a 1.
+            num = 1
         if num == 5:
             num = 2
     elementos = {1: "Água", 2: "Terra", 3: "Madeira", 4: "Madeira", 5: "Terra",

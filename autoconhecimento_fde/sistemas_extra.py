@@ -5,10 +5,8 @@ Todos usam apenas nome/data/hora. Interpretações são simbólicas.
 """
 from __future__ import annotations
 
-from datetime import date
-
 from .modelos import Entrada
-from .util import dia_juliano, norm360, reduzir
+from .util import dia_juliano
 
 HEXAGRAMAS = [
     "Qian — O Criativo", "Kun — O Receptivo", "Zhun — Dificuldade Inicial",
@@ -132,12 +130,14 @@ def runas(entrada: Entrada) -> dict:
     idx = (dia_do_ano - 1) % 24
     # Runa do nome: primeira letra do nome -> posição no alfabeto % 24.
     from .util import remover_acentos
-    primeira = remover_acentos(entrada.nome)[0]
-    idx_nome = (ord(primeira) - ord("A")) % 24
+    # Só contam letras A–Z: remover_acentos mantém dígitos, e "1" daria
+    # uma runa sem sentido. Nome sem letras: não há runa pelo nome.
+    letras = [c for c in remover_acentos(entrada.nome) if "A" <= c <= "Z"]
+    runa_nome = RUNAS_FUTHARK[(ord(letras[0]) - ord("A")) % 24] if letras else None
     return {
         "sistema": "Runas — Futhark Antigo (24 runas)",
         "runa_pela_data": RUNAS_FUTHARK[idx],
-        "runa_pelo_nome": RUNAS_FUTHARK[idx_nome],
+        "runa_pelo_nome": runa_nome,
     }
 
 

@@ -50,16 +50,23 @@ for _p in (19, 38, 39, 41, 52, 53, 54, 58, 60):
     CENTRO_POR_PORTAO[_p] = "Raiz"
 
 # Canais (pares de portões). Lista dos 36 canais clássicos.
-CANAIS = [
+# Normalizados como pares não ordenados: (64, 47) e (47, 64) são o mesmo
+# canal, e (35, 36) aparecia duas vezes na lista original. A lista
+# original tinha só 34 canais únicos: faltavam (10, 57) e (20, 34) —
+# sem eles, uma pessoa com esses portões ativos perdia um centro
+# definido (e o tipo podia sair errado, ex.: Manifesting Generator
+# classificado como Generator quando o Sacral só se ligava à Garganta
+# pelo canal 20–34).
+_CANAIS_BRUTOS = [
     (64, 47), (61, 24), (63, 4), (17, 62), (43, 23), (11, 56),
     (35, 36), (12, 22), (45, 21), (35, 36), (8, 1), (20, 10),
     (16, 48), (20, 57), (31, 7), (33, 13), (15, 5), (2, 14),
     (46, 29), (25, 51), (26, 44), (40, 37), (59, 6), (27, 50),
     (42, 53), (3, 60), (9, 52), (34, 57), (34, 10), (32, 54),
     (28, 38), (18, 58), (39, 55), (41, 30), (19, 49), (47, 64),
+    (10, 57), (20, 34),
 ]
-# Remove duplicatas mantendo a ordem.
-CANAIS = list(dict.fromkeys(CANAIS))
+CANAIS = list(dict.fromkeys(tuple(sorted(c)) for c in _CANAIS_BRUTOS))
 
 ESTRATEGIA = {
     "Manifestor": "Informar antes de agir",
@@ -102,7 +109,6 @@ def desenho_humano(entrada: Entrada) -> dict:
     centros = _centros_definidos(ativos)
     motores = {"Sacral", "Raiz", "Plexo Solar", "Coração/Ego"}
     sacral_def = "Sacral" in centros
-    garganta_def = "Garganta" in centros
     # Manifestor: um motor ligado à Garganta por canal completo.
     manifestor = False
     for a, b in CANAIS:

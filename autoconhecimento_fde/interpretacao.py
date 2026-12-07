@@ -50,8 +50,8 @@ def interpretar_com_llm(resultado: dict) -> dict:
 
     Só funciona se AUTOCONHECIMENTO_LLM_BASE_URL e
     AUTOCONHECIMENTO_LLM_API_KEY estiverem definidos. Não é chamado
-    por calcular_tudo(), pela CLI (salvo --com-llm explícito) nem
-    pelos testes. Requer rede — por isso vive fora do core.
+    por calcular_tudo(), pela CLI nem pelos testes — só por quem o
+    chamar explicitamente. Requer rede — por isso vive fora do core.
     """
     base = os.environ.get("AUTOCONHECIMENTO_LLM_BASE_URL")
     chave = os.environ.get("AUTOCONHECIMENTO_LLM_API_KEY")
