@@ -1,0 +1,3 @@
+# Dependências de execução: nenhuma — só biblioteca padrão (stdlib).
+# Dependência de desenvolvimento (testes):
+pytest>=8.0

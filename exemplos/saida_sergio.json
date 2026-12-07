@@ -1,0 +1,1232 @@
+{
+  "pessoa": {
+    "nome": "Sérgio Henrique da Silva",
+    "nascimento": "1994-06-25",
+    "hora": "03:10:00",
+    "cidade": "São Paulo",
+    "pais": "Brasil",
+    "latitude": -23.5505,
+    "longitude": -46.6333
+  },
+  "sistemas": {
+    "numerologia_pitagorica": {
+      "nome": "Numerologia Pitagórica",
+      "precisao": "exato",
+      "dados": {
+        "pitagorica": {
+          "sistema": "Numerologia Pitagórica (tradicional, 1–9)",
+          "expressao": 4,
+          "motivacao": 8,
+          "impressao": 5,
+          "destino": 9,
+          "missao": 4,
+          "dia_nascimento": 7
+        }
+      }
+    },
+    "numerologia_cabalistica": {
+      "nome": "Numerologia Cabalística (NCT)",
+      "precisao": "exato",
+      "dados": {
+        "cabalistica": {
+          "sistema": "Numerologia Cabalística (tabela NCT brasileira)",
+          "expressao": 7,
+          "motivacao": 6,
+          "impressao": 1,
+          "destino": 9,
+          "missao": 7,
+          "primeira_linha": [
+            3,
+            5,
+            2,
+            3,
+            1,
+            7,
+            5,
+            5,
+            5,
+            2,
+            1,
+            1,
+            6,
+            5,
+            4,
+            1,
+            3,
+            1,
+            3,
+            6,
+            1
+          ],
+          "piramide": [
+            [
+              3,
+              5,
+              2,
+              3,
+              1,
+              7,
+              5,
+              5,
+              5,
+              2,
+              1,
+              1,
+              6,
+              5,
+              4,
+              1,
+              3,
+              1,
+              3,
+              6,
+              1
+            ],
+            [
+              8,
+              7,
+              5,
+              4,
+              8,
+              3,
+              1,
+              1,
+              7,
+              3,
+              2,
+              7,
+              2,
+              9,
+              5,
+              4,
+              4,
+              4,
+              9,
+              7
+            ],
+            [
+              6,
+              3,
+              9,
+              3,
+              2,
+              4,
+              2,
+              8,
+              1,
+              5,
+              9,
+              9,
+              2,
+              5,
+              9,
+              8,
+              8,
+              4,
+              7
+            ],
+            [
+              9,
+              3,
+              3,
+              5,
+              6,
+              6,
+              1,
+              9,
+              6,
+              5,
+              9,
+              2,
+              7,
+              5,
+              8,
+              7,
+              3,
+              2
+            ],
+            [
+              3,
+              6,
+              8,
+              2,
+              3,
+              7,
+              1,
+              6,
+              2,
+              5,
+              2,
+              9,
+              3,
+              4,
+              6,
+              1,
+              5
+            ],
+            [
+              9,
+              5,
+              1,
+              5,
+              1,
+              8,
+              7,
+              8,
+              7,
+              7,
+              2,
+              3,
+              7,
+              1,
+              7,
+              6
+            ],
+            [
+              5,
+              6,
+              6,
+              6,
+              9,
+              6,
+              6,
+              6,
+              5,
+              9,
+              5,
+              1,
+              8,
+              8,
+              4
+            ],
+            [
+              2,
+              3,
+              3,
+              6,
+              6,
+              3,
+              3,
+              2,
+              5,
+              5,
+              6,
+              9,
+              7,
+              3
+            ],
+            [
+              5,
+              6,
+              9,
+              3,
+              9,
+              6,
+              5,
+              7,
+              1,
+              2,
+              6,
+              7,
+              1
+            ],
+            [
+              2,
+              6,
+              3,
+              3,
+              6,
+              2,
+              3,
+              8,
+              3,
+              8,
+              4,
+              8
+            ],
+            [
+              8,
+              9,
+              6,
+              9,
+              8,
+              5,
+              2,
+              2,
+              2,
+              3,
+              3
+            ],
+            [
+              8,
+              6,
+              6,
+              8,
+              4,
+              7,
+              4,
+              4,
+              5,
+              6
+            ],
+            [
+              5,
+              3,
+              5,
+              3,
+              2,
+              2,
+              8,
+              9,
+              2
+            ],
+            [
+              8,
+              8,
+              8,
+              5,
+              4,
+              1,
+              8,
+              2
+            ],
+            [
+              7,
+              7,
+              4,
+              9,
+              5,
+              9,
+              1
+            ],
+            [
+              5,
+              2,
+              4,
+              5,
+              5,
+              1
+            ],
+            [
+              7,
+              6,
+              9,
+              1,
+              6
+            ],
+            [
+              4,
+              6,
+              1,
+              7
+            ],
+            [
+              1,
+              7,
+              8
+            ],
+            [
+              8,
+              6
+            ],
+            [
+              5
+            ]
+          ],
+          "apice": 5,
+          "sequencias_triplas": [
+            "5-5-5 na linha 1",
+            "4-4-4 na linha 2",
+            "6-6-6 na linha 7",
+            "6-6-6 na linha 7",
+            "2-2-2 na linha 11",
+            "8-8-8 na linha 14"
+          ],
+          "arcano_regente": 5
+        }
+      }
+    },
+    "gematria": {
+      "nome": "Gematria / Numerologia Judaica",
+      "precisao": "aproximado",
+      "dados": {
+        "gematria": {
+          "sistema": "Gematria / Numerologia Judaica (Mispar Hechrechi, transliteração latina)",
+          "valor_total": 1324,
+          "valor_reduzido": 1,
+          "por_letra": {
+            "S": 300,
+            "E": 5,
+            "R": 200,
+            "G": 3,
+            "I": 10,
+            "O": 70,
+            "H": 8,
+            "N": 50,
+            "Q": 100,
+            "U": 6,
+            "D": 4,
+            "A": 1,
+            "L": 30,
+            "V": 6
+          },
+          "nota": "Valores hebraicos por transliteração; não é o nome em alfabeto hebraico."
+        }
+      }
+    },
+    "numerologia_tantrica": {
+      "nome": "Numerologia Tântrica",
+      "precisao": "exato",
+      "dados": {
+        "tantrica": {
+          "sistema": "Numerologia Tântrica",
+          "alma_numero": 7,
+          "carma_numero": 6,
+          "dom_numero": 4,
+          "destino_numero": 9,
+          "caminho_numero": 9
+        }
+      }
+    },
+    "astrologia_ocidental": {
+      "nome": "Astrologia Ocidental",
+      "precisao": "aproximado",
+      "dados": {
+        "ocidental": {
+          "sistema": "Astrologia Ocidental (trópico, Placidus aproximado)",
+          "ascendente": {
+            "longitude": 44.25,
+            "signo": "Touro"
+          },
+          "meio_do_ceu": {
+            "longitude": 316.57,
+            "signo": "Aquário"
+          },
+          "casas_placidus": [
+            44.25,
+            75.45,
+            105.31,
+            136.57,
+            165.46,
+            195.42,
+            224.25,
+            255.45,
+            285.31,
+            316.57,
+            345.46,
+            15.42
+          ],
+          "planetas": {
+            "Sol": {
+              "longitude": 93.55,
+              "signo": "Câncer",
+              "grau": 3.55,
+              "casa": 2
+            },
+            "Mercúrio": {
+              "longitude": 93.79,
+              "signo": "Câncer",
+              "grau": 3.79,
+              "casa": 2
+            },
+            "Vênus": {
+              "longitude": 131.7,
+              "signo": "Leão",
+              "grau": 11.7,
+              "casa": 3
+            },
+            "Marte": {
+              "longitude": 53.88,
+              "signo": "Touro",
+              "grau": 23.88,
+              "casa": 1
+            },
+            "Júpiter": {
+              "longitude": 214.85,
+              "signo": "Escorpião",
+              "grau": 4.85,
+              "casa": 6
+            },
+            "Saturno": {
+              "longitude": 342.38,
+              "signo": "Peixes",
+              "grau": 12.38,
+              "casa": 10
+            },
+            "Urano": {
+              "longitude": 295.3,
+              "signo": "Capricórnio",
+              "grau": 25.3,
+              "casa": 9
+            },
+            "Netuno": {
+              "longitude": 292.55,
+              "signo": "Capricórnio",
+              "grau": 22.55,
+              "casa": 9
+            },
+            "Plutão": {
+              "longitude": 235.79,
+              "signo": "Escorpião",
+              "grau": 25.79,
+              "casa": 7
+            },
+            "Lua": {
+              "longitude": 297.14,
+              "signo": "Capricórnio",
+              "grau": 27.14,
+              "casa": 9
+            },
+            "Nodo Norte": {
+              "longitude": 231.81,
+              "signo": "Escorpião",
+              "grau": 21.81,
+              "casa": 7
+            },
+            "Nodo Sul": {
+              "longitude": 51.81,
+              "signo": "Touro",
+              "grau": 21.81,
+              "casa": 1
+            }
+          },
+          "aspectos": [
+            {
+              "a": "Sol",
+              "b": "Mercúrio",
+              "aspecto": "Conjunção",
+              "orbe": 0.24
+            },
+            {
+              "a": "Sol",
+              "b": "Júpiter",
+              "aspecto": "Trígono",
+              "orbe": 1.3
+            },
+            {
+              "a": "Mercúrio",
+              "b": "Júpiter",
+              "aspecto": "Trígono",
+              "orbe": 1.06
+            },
+            {
+              "a": "Vênus",
+              "b": "Júpiter",
+              "aspecto": "Quadratura",
+              "orbe": 6.85
+            },
+            {
+              "a": "Vênus",
+              "b": "Saturno",
+              "aspecto": "Quincúncio",
+              "orbe": 0.68
+            },
+            {
+              "a": "Marte",
+              "b": "Urano",
+              "aspecto": "Trígono",
+              "orbe": 1.42
+            },
+            {
+              "a": "Marte",
+              "b": "Netuno",
+              "aspecto": "Trígono",
+              "orbe": 1.33
+            },
+            {
+              "a": "Marte",
+              "b": "Plutão",
+              "aspecto": "Oposição",
+              "orbe": 1.91
+            },
+            {
+              "a": "Marte",
+              "b": "Lua",
+              "aspecto": "Trígono",
+              "orbe": 3.26
+            },
+            {
+              "a": "Marte",
+              "b": "Nodo Norte",
+              "aspecto": "Oposição",
+              "orbe": 2.07
+            },
+            {
+              "a": "Júpiter",
+              "b": "Saturno",
+              "aspecto": "Trígono",
+              "orbe": 7.53
+            },
+            {
+              "a": "Urano",
+              "b": "Netuno",
+              "aspecto": "Conjunção",
+              "orbe": 2.75
+            },
+            {
+              "a": "Urano",
+              "b": "Plutão",
+              "aspecto": "Sextil",
+              "orbe": 0.49
+            },
+            {
+              "a": "Urano",
+              "b": "Lua",
+              "aspecto": "Conjunção",
+              "orbe": 1.84
+            },
+            {
+              "a": "Urano",
+              "b": "Nodo Norte",
+              "aspecto": "Sextil",
+              "orbe": 3.48
+            },
+            {
+              "a": "Netuno",
+              "b": "Plutão",
+              "aspecto": "Sextil",
+              "orbe": 3.24
+            },
+            {
+              "a": "Netuno",
+              "b": "Lua",
+              "aspecto": "Conjunção",
+              "orbe": 4.59
+            },
+            {
+              "a": "Netuno",
+              "b": "Nodo Norte",
+              "aspecto": "Sextil",
+              "orbe": 0.74
+            },
+            {
+              "a": "Plutão",
+              "b": "Lua",
+              "aspecto": "Sextil",
+              "orbe": 1.35
+            },
+            {
+              "a": "Plutão",
+              "b": "Nodo Norte",
+              "aspecto": "Conjunção",
+              "orbe": 3.98
+            },
+            {
+              "a": "Lua",
+              "b": "Nodo Norte",
+              "aspecto": "Sextil",
+              "orbe": 5.33
+            }
+          ],
+          "precisao": "aproximada — ver efemeride.py"
+        }
+      }
+    },
+    "astrologia_carmica": {
+      "nome": "Astrologia Cármica",
+      "precisao": "aproximado",
+      "dados": {
+        "carmica": {
+          "sistema": "Astrologia Cármica (nodos lunares, derivada do mapa ocidental)",
+          "nodo_norte_rahu": {
+            "longitude": 231.81,
+            "signo": "Escorpião"
+          },
+          "nodo_sul_ketu": {
+            "longitude": 51.81,
+            "signo": "Touro"
+          },
+          "nota": "Nodo Norte = direção de crescimento (simbolicamente); Nodo Sul = padrões passados (simbolicamente)."
+        }
+      }
+    },
+    "astrologia_vedica": {
+      "nome": "Astrologia Indiana / Védica",
+      "precisao": "aproximado",
+      "dados": {
+        "vedica": {
+          "sistema": "Astrologia Indiana / Védica (sideral, Ayanamsa Lahiri aproximado)",
+          "ayanamsa_graus": 23.78,
+          "planetas_siderais": {
+            "Sol": {
+              "longitude": 69.78,
+              "signo": "Gêmeos"
+            },
+            "Mercúrio": {
+              "longitude": 70.01,
+              "signo": "Gêmeos"
+            },
+            "Vênus": {
+              "longitude": 107.92,
+              "signo": "Câncer"
+            },
+            "Marte": {
+              "longitude": 30.1,
+              "signo": "Touro"
+            },
+            "Júpiter": {
+              "longitude": 191.07,
+              "signo": "Libra"
+            },
+            "Saturno": {
+              "longitude": 318.6,
+              "signo": "Aquário"
+            },
+            "Urano": {
+              "longitude": 271.52,
+              "signo": "Capricórnio"
+            },
+            "Netuno": {
+              "longitude": 268.77,
+              "signo": "Sagitário"
+            },
+            "Plutão": {
+              "longitude": 212.01,
+              "signo": "Escorpião"
+            },
+            "Lua": {
+              "longitude": 273.36,
+              "signo": "Capricórnio"
+            },
+            "Nodo Norte": {
+              "longitude": 208.04,
+              "signo": "Libra"
+            },
+            "Nodo Sul": {
+              "longitude": 28.04,
+              "signo": "Áries"
+            }
+          },
+          "lua_nakshatra": "Uttara Ashadha",
+          "nakshatra_senhor": "Sol",
+          "dasha_vimshottari": [
+            {
+              "senhor": "Sol",
+              "inicio_idade": 0.0,
+              "duracao_anos": 3.0
+            },
+            {
+              "senhor": "Lua",
+              "inicio_idade": 3.0,
+              "duracao_anos": 10
+            },
+            {
+              "senhor": "Marte",
+              "inicio_idade": 13.0,
+              "duracao_anos": 7
+            },
+            {
+              "senhor": "Rahu",
+              "inicio_idade": 20.0,
+              "duracao_anos": 18
+            },
+            {
+              "senhor": "Júpiter",
+              "inicio_idade": 38.0,
+              "duracao_anos": 16
+            },
+            {
+              "senhor": "Saturno",
+              "inicio_idade": 54.0,
+              "duracao_anos": 19
+            },
+            {
+              "senhor": "Mercúrio",
+              "inicio_idade": 73.0,
+              "duracao_anos": 17
+            },
+            {
+              "senhor": "Ketu",
+              "inicio_idade": 90.0,
+              "duracao_anos": 7
+            },
+            {
+              "senhor": "Vênus",
+              "inicio_idade": 97.0,
+              "duracao_anos": 20
+            }
+          ]
+        }
+      }
+    },
+    "astrologia_egipcia": {
+      "nome": "Astrologia Egípcia",
+      "precisao": "aproximado",
+      "dados": {
+        "egipcia": {
+          "sistema": "Astrologia Egípcia (signos populares por data + decano solar)",
+          "signo_egipcio": "Nilo",
+          "decano_solar": 10,
+          "sol_longitude": 93.55,
+          "nota": "Tabela popular moderna; o Egito Antigo usava decanos, não este zodíaco por data."
+        }
+      }
+    },
+    "astrologia_helenistica": {
+      "nome": "Astrologia Helenística",
+      "precisao": "aproximado",
+      "dados": {
+        "helenistica": {
+          "sistema": "Astrologia Helenística (casas de signo inteiro, seita)",
+          "seita": "noturna",
+          "casas_signo_inteiro": [
+            "Touro",
+            "Gêmeos",
+            "Câncer",
+            "Leão",
+            "Virgem",
+            "Libra",
+            "Escorpião",
+            "Sagitário",
+            "Capricórnio",
+            "Aquário",
+            "Peixes",
+            "Áries"
+          ],
+          "domicilios": {
+            "Sol": false,
+            "Lua": false,
+            "Mercúrio": false,
+            "Vênus": false,
+            "Marte": false,
+            "Júpiter": false,
+            "Saturno": false
+          },
+          "nota": "Casas de signo inteiro: a casa 1 é o signo inteiro do Ascendente."
+        }
+      }
+    },
+    "astrologia_arabe": {
+      "nome": "Astrologia Árabe (Partes)",
+      "precisao": "aproximado",
+      "dados": {
+        "arabe": {
+          "sistema": "Astrologia Árabe (Partes / Lotes)",
+          "seita": "noturna",
+          "parte_da_fortuna": {
+            "longitude": 200.66,
+            "signo": "Libra"
+          },
+          "parte_do_espirito": {
+            "longitude": 247.83,
+            "signo": "Sagitário"
+          }
+        }
+      }
+    },
+    "desenho_humano": {
+      "nome": "Desenho Humano",
+      "precisao": "aproximado",
+      "dados": {
+        "desenho_humano": {
+          "sistema": "Desenho Humano / Human Design (básico, aproximado)",
+          "tipo": "Projector",
+          "estrategia": "Esperar o convite / reconhecimento",
+          "perfil": "6/5",
+          "sol_personalidade": {
+            "portao": 15,
+            "linha": 6
+          },
+          "terra_personalidade": {
+            "portao": 10,
+            "linha": 6
+          },
+          "sol_design": {
+            "portao": 17,
+            "linha": 5
+          },
+          "terra_design": {
+            "portao": 18,
+            "linha": 5
+          },
+          "centros_definidos": [
+            "Ajna",
+            "Centro G",
+            "Garganta"
+          ],
+          "portoes_personalidade": {
+            "Sol": {
+              "portao": 15,
+              "linha": 6
+            },
+            "Mercúrio": {
+              "portao": 15,
+              "linha": 6
+            },
+            "Vênus": {
+              "portao": 33,
+              "linha": 5
+            },
+            "Marte": {
+              "portao": 23,
+              "linha": 6
+            },
+            "Júpiter": {
+              "portao": 28,
+              "linha": 4
+            },
+            "Saturno": {
+              "portao": 63,
+              "linha": 2
+            },
+            "Urano": {
+              "portao": 61,
+              "linha": 5
+            },
+            "Netuno": {
+              "portao": 61,
+              "linha": 2
+            },
+            "Plutão": {
+              "portao": 14,
+              "linha": 2
+            },
+            "Lua": {
+              "portao": 60,
+              "linha": 1
+            },
+            "Nodo Norte": {
+              "portao": 43,
+              "linha": 4
+            },
+            "Nodo Sul": {
+              "portao": 23,
+              "linha": 4
+            }
+          },
+          "portoes_design": {
+            "Sol": {
+              "portao": 17,
+              "linha": 5
+            },
+            "Mercúrio": {
+              "portao": 63,
+              "linha": 2
+            },
+            "Vênus": {
+              "portao": 42,
+              "linha": 6
+            },
+            "Marte": {
+              "portao": 22,
+              "linha": 1
+            },
+            "Júpiter": {
+              "portao": 1,
+              "linha": 1
+            },
+            "Saturno": {
+              "portao": 37,
+              "linha": 2
+            },
+            "Urano": {
+              "portao": 61,
+              "linha": 6
+            },
+            "Netuno": {
+              "portao": 61,
+              "linha": 3
+            },
+            "Plutão": {
+              "portao": 14,
+              "linha": 4
+            },
+            "Lua": {
+              "portao": 28,
+              "linha": 2
+            },
+            "Nodo Norte": {
+              "portao": 14,
+              "linha": 3
+            },
+            "Nodo Sul": {
+              "portao": 8,
+              "linha": 3
+            }
+          },
+          "nota": "Tipo/perfil aproximados: usam efeméride aproximada e Design = nascimento −88 dias. A hora exata é essencial; confiram com um calculador profissional antes de usar como identidade."
+        }
+      }
+    },
+    "gene_keys": {
+      "nome": "Gene Keys",
+      "precisao": "aproximado",
+      "dados": {
+        "gene_keys": {
+          "sistema": "Gene Keys (esferas principais, mesmos portões do Desenho Humano)",
+          "obra_da_vida_gene_key": 15,
+          "evolucao_gene_key": 10,
+          "radiancia_gene_key": 17,
+          "proposito_gene_key": 18,
+          "nota": "Cada Gene Key corresponde ao hexagrama/portão de mesmo número. As esferas completas (Vênus, Marte etc.) são uma extensão; aqui vão as 4 principais."
+        }
+      }
+    },
+    "bazi_chines": {
+      "nome": "BaZi — Quatro Pilares (Chinês)",
+      "precisao": "exato",
+      "dados": {
+        "bazi": {
+          "sistema": "BaZi — Quatro Pilares do Destino (Chinês)",
+          "ano": {
+            "tronco": "Jia",
+            "ramo": "Xu",
+            "tronco_cn": "甲",
+            "ramo_cn": "戌",
+            "animal": "Cão",
+            "elemento_tronco": "Madeira"
+          },
+          "mes": {
+            "tronco": "Geng",
+            "ramo": "Wu",
+            "tronco_cn": "庚",
+            "ramo_cn": "午"
+          },
+          "dia": {
+            "tronco": "Ren",
+            "ramo": "Wu",
+            "tronco_cn": "壬",
+            "ramo_cn": "午",
+            "animal": "Cavalo",
+            "elemento_tronco": "Água"
+          },
+          "hora": {
+            "tronco": "Ren",
+            "ramo": "Yin",
+            "tronco_cn": "壬",
+            "ramo_cn": "寅"
+          },
+          "mestre_do_dia": "Ren",
+          "elemento_mestre": "Água",
+          "zodiaco_chines": {
+            "animal": "Cão",
+            "elemento": "Madeira",
+            "polaridade": "Yang",
+            "ano": 1994
+          }
+        }
+      }
+    },
+    "kua_feng_shui": {
+      "nome": "Feng Shui — Número Kua",
+      "precisao": "exato",
+      "dados": {
+        "kua": {
+          "sistema": "Feng Shui — Número Kua",
+          "kua": 6,
+          "elemento": "Metal",
+          "sexo_usado": "masculino",
+          "ano_bazi": 1994
+        }
+      }
+    },
+    "nine_star_ki": {
+      "nome": "Nine Star Ki (Japonês)",
+      "precisao": "exato",
+      "dados": {
+        "nine_star_ki": {
+          "sistema": "Nine Star Ki / Kyusei Kigaku (Japonês)",
+          "estrela_do_ano_honmei": {
+            "numero": 6,
+            "nome": "6 Metal Branco",
+            "elemento": "Metal",
+            "direcao": "Noroeste"
+          },
+          "estrela_do_mes_getsumei": {
+            "numero": 1,
+            "nome": "1 Água Branca",
+            "elemento": "Água"
+          },
+          "ano_ki": 1994,
+          "zodiaco_japones_ano": "Cão"
+        }
+      }
+    },
+    "i_ching": {
+      "nome": "I Ching",
+      "precisao": "aproximado",
+      "dados": {
+        "i_ching": {
+          "sistema": "I Ching (64 hexagramas)",
+          "hexagrama_do_sol_portao": {
+            "numero": 15,
+            "nome": "Qian — Modéstia"
+          },
+          "hexagrama_pela_data": {
+            "numero": 60,
+            "nome": "Jie — Limitação",
+            "trigrama_superior": 7,
+            "trigrama_inferior": 3
+          },
+          "nota": "O hexagrama do Sol usa o mesmo número do portão do Desenho Humano; o da data é um sorteio determinístico por data, não o método tradicional de mil-folhas/moedas."
+        }
+      }
+    },
+    "tarot": {
+      "nome": "Tarot — Arcanos Maiores",
+      "precisao": "exato",
+      "dados": {
+        "tarot": {
+          "sistema": "Tarot — Arcanos Maiores (carta de nascimento)",
+          "carta_nascimento": "IX — O Eremita",
+          "soma_data": 36,
+          "nota": "Carta calculada pela soma dos dígitos da data; interpretação simbólica."
+        }
+      }
+    },
+    "runas": {
+      "nome": "Runas — Futhark Antigo",
+      "precisao": "exato",
+      "dados": {
+        "runas": {
+          "sistema": "Runas — Futhark Antigo (24 runas)",
+          "runa_pela_data": "Wunjo",
+          "runa_pelo_nome": "Ehwaz"
+        }
+      }
+    },
+    "maia": {
+      "nome": "Astrologia Maia — Tzolkin",
+      "precisao": "aproximado",
+      "dados": {
+        "maia": {
+          "sistema": "Astrologia Maia — Tzolkin (Kin / selo solar)",
+          "kin": 166,
+          "tom": 10,
+          "selo_solar": "Cimi",
+          "assinatura": "10 Cimi",
+          "nota": "Âncora: 21/12/2012 = Kin 160 (4 Ahau), consenso da contagem Dreamspell/Long Count."
+        }
+      }
+    },
+    "celta": {
+      "nome": "Astrologia Celta — Árvores",
+      "precisao": "exato",
+      "dados": {
+        "celta": {
+          "sistema": "Astrologia Celta — Signos das Árvores",
+          "arvore": "Carvalho",
+          "ogham": "Duir",
+          "nota": "Calendário arbóreo celta tradicional (13 árvores)."
+        }
+      }
+    },
+    "druida": {
+      "nome": "Astrologia Druida (básica)",
+      "precisao": "aproximado",
+      "dados": {
+        "druida": {
+          "sistema": "Astrologia Druida (básica — árvore + Ogham)",
+          "arvore": "Carvalho",
+          "ogham": "Duir",
+          "nota": "Versão básica: usa o mesmo signo da árvore celta e a letra Ogham correspondente. A astrologia druida completa varia por tradição e não tem um cálculo único."
+        }
+      }
+    },
+    "arvore_da_vida": {
+      "nome": "Árvore da Vida / Cabala",
+      "precisao": "aproximado",
+      "dados": {
+        "arvore_da_vida": {
+          "sistema": "Árvore da Vida / Cabala — 10 Sephirot",
+          "sephira_pelo_destino": "Yesod — Fundação",
+          "numero_destino": 9,
+          "sephirot": [
+            "Kether — Coroa",
+            "Chokmah — Sabedoria",
+            "Binah — Entendimento",
+            "Chesed — Misericórdia",
+            "Geburah — Severidade",
+            "Tiphareth — Beleza",
+            "Netzach — Vitória",
+            "Hod — Esplendor",
+            "Yesod — Fundação",
+            "Malkuth — Reino"
+          ],
+          "nota": "Mapeamento simbólico pelo número do Destino (numerologia cabalística)."
+        }
+      }
+    },
+    "chakras": {
+      "nome": "Chakras e elementos",
+      "precisao": "aproximado",
+      "dados": {
+        "chakras": {
+          "sistema": "Chakras e elementos (foco simbólico)",
+          "chakra_foco_pelo_destino": {
+            "nome": "Sacral / Svadhisthana",
+            "elemento": "Água",
+            "cor": "laranja"
+          },
+          "chakras": [
+            {
+              "nome": "Raiz / Muladhara",
+              "elemento": "Terra",
+              "cor": "vermelho"
+            },
+            {
+              "nome": "Sacral / Svadhisthana",
+              "elemento": "Água",
+              "cor": "laranja"
+            },
+            {
+              "nome": "Plexo Solar / Manipura",
+              "elemento": "Fogo",
+              "cor": "amarelo"
+            },
+            {
+              "nome": "Coração / Anahata",
+              "elemento": "Ar",
+              "cor": "verde"
+            },
+            {
+              "nome": "Garganta / Vishuddha",
+              "elemento": "Éter",
+              "cor": "azul"
+            },
+            {
+              "nome": "Terceiro Olho / Ajna",
+              "elemento": "Luz",
+              "cor": "índigo"
+            },
+            {
+              "nome": "Coronário / Sahasrara",
+              "elemento": "Consciência",
+              "cor": "violeta"
+            }
+          ],
+          "nota": "Foco simbólico, não diagnóstico: o mapa completo de elementos vem do mapa astrológico."
+        }
+      }
+    },
+    "tibetana": {
+      "nome": "Astrologia Tibetana (básica)",
+      "precisao": "aproximado",
+      "dados": {
+        "tibetana": {
+          "sistema": "Astrologia Tibetana (básica)",
+          "animal_do_ano": "Cão",
+          "ano_tibetano_aproximado": 1994,
+          "mewa": 5,
+          "parkha": "Kham",
+          "nota": "Versão básica e aproximada: o ano tibetano exato começa no Losar (lua nova de Fev) e o Mewa completo usa data/hora exatas."
+        }
+      }
+    },
+    "quirologia": {
+      "nome": "Quirologia",
+      "precisao": "nao_calculavel",
+      "dados": {
+        "quirologia": {
+          "sistema": "Quirologia (leitura da mão)",
+          "calculavel_por_data": false,
+          "status": "nao_calculavel_por_data_de_nascimento",
+          "motivo": "A quirologia precisa da mão (linhas, montes, formato). Nome, data, hora e local não contêm essa informação.",
+          "proximo_passo": "Forneça observações manuais (ex.: linha_da_vida='longa') ou uma foto da palma — o que ainda exigiria leitura humana."
+        }
+      }
+    }
+  },
+  "avisos": [],
+  "nota": "Resultados simbólicos, para reflexão. Não são fato científico e não preveem emprego, saúde ou destino."
+}

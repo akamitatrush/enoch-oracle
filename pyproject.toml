@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autoconhecimento-fde"
+version = "0.2.0"
+description = "Motor gratuito e determinístico de autoconhecimento: astrologia, numerologia, Desenho Humano, BaZi, I Ching e mais"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.scripts]
+oraculo = "autoconhecimento_fde.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

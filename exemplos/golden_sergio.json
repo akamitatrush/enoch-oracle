@@ -1,0 +1,31 @@
+{
+  "pessoa": {
+    "nome": "Sérgio Henrique da Silva",
+    "nascimento": "1994-06-25",
+    "hora": "03:10:00",
+    "cidade": "São Paulo",
+    "pais": "Brasil",
+    "latitude": -23.5505,
+    "longitude": -46.6333
+  },
+  "nota": "Valores-chave verificados manualmente em 2026-12-06. Se um algoritmo mudar, atualize este ficheiro intencionalmente.",
+  "valores_chave": {
+    "numerologia_cabalistica.cabalistica.expressao": 7,
+    "numerologia_cabalistica.cabalistica.motivacao": 6,
+    "numerologia_cabalistica.cabalistica.impressao": 1,
+    "numerologia_cabalistica.cabalistica.destino": 9,
+    "numerologia_cabalistica.cabalistica.apice": 5,
+    "astrologia_ocidental.ocidental.planetas.Sol.signo": "Câncer",
+    "astrologia_ocidental.ocidental.ascendente.signo": "Touro",
+    "desenho_humano.desenho_humano.tipo": "Projector",
+    "desenho_humano.desenho_humano.perfil": "6/5",
+    "bazi_chines.bazi.dia.tronco": "Ren",
+    "bazi_chines.bazi.dia.ramo": "Wu",
+    "bazi_chines.bazi.ano.tronco": "Jia",
+    "nine_star_ki.nine_star_ki.estrela_do_ano_honmei.numero": 6,
+    "maia.maia.kin": 166,
+    "celta.celta.arvore": "Carvalho",
+    "tarot.tarot.carta_nascimento": "IX — O Eremita",
+    "kua_feng_shui.kua.kua": 6
+  }
+}
